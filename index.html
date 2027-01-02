@@ -1779,7 +1779,7 @@
   @media (max-width:820px){#kitty-bond-card{left:10px;width:min(280px,88vw)}}
 </style>
 
-<link id="handdrawn-fonts" href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&family=ZCOOL+KuaiLe&display=swap" rel="stylesheet">
+<link id="handdrawn-fonts" href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&family=Ma+Shan+Zheng&family=ZCOOL+KuaiLe&display=swap" rel="stylesheet">
 <style id="handdrawn-skin">
   /* 手绘版皮肤：只改风格，不动元素/配方/机制 */
   :root, body.dark{
@@ -2061,8 +2061,24 @@
   #title-screen::before{ content:""; position:absolute; inset:14px; pointer-events:none; z-index:1;
     border:2.5px dashed rgba(92,64,38,.45);
     border-radius:34px 12px 38px 14px/14px 38px 12px 34px; }
-  .title-name{ text-shadow:3px 3px 0 rgba(181,84,45,.22); }
-  .title-name .thin{ text-shadow:none; }
+  /* 标题轻灵宽展：西文换 Caveat 手写体（细笔画、字形舒展），中文仍落 Ma Shan Zheng；
+     去掉上一版撑粗的描边，字距拉开并整体横向微拉，笔画轻、版面宽 */
+  .title-name{ font-family:"Caveat","Ma Shan Zheng","ZCOOL KuaiLe",serif; font-weight:500;
+    font-size:clamp(52px,9vw,66px); letter-spacing:.02em; line-height:1.15;
+    transform:scaleX(1.06);
+    text-shadow:1.5px 1.5px 0 rgba(181,84,45,.16); }
+  .title-name .thin{ font-weight:500; font-size:.5em; letter-spacing:.05em; margin-top:4px;
+    text-shadow:none; }
+  .title-sub{ font-size:16.5px; }
+  @media (max-width:820px){
+    .title-name{ font-size:clamp(42px,11.5vw,54px); margin-top:8px; }
+    .title-name .thin{ font-size:.5em; }
+    .title-sub{ font-size:16px; margin-top:8px; }
+    .save-line{ margin-top:6px; }
+    .title-menu{ margin-top:6px; gap:7px; }
+    .title-foot{ margin-top:16px; }
+    .title-inner{ padding-bottom:max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)); }
+  }
   .tut-chip{ background:#fffdf6 !important; color:#43301e !important;
     border:2px solid rgba(92,64,38,.68) !important;
     border-radius:225px 14px 255px 14px/14px 255px 14px 225px !important;
@@ -8544,7 +8560,7 @@ function drawShareCardClassic(itemId){
 
   /* 名称 + 冷知识 */
   const mainName = itemId ? itemName(itemId) : rankName(rankIndex(unlocked.size));
-  let nameSize = 96;
+  let nameSize = 104;
   ctx.font = "900 " + nameSize + "px " + font;
   while (ctx.measureText(mainName).width > W - 190 && nameSize > 40){
     nameSize -= 4;
@@ -8597,7 +8613,7 @@ function drawShareCard(itemId){
     : { base:"#2e8fa3", chem:"#4d9962", cosmos:"#7a68b8", life:"#6da34e", civ:"#c07f2e", fun:"#c25e8f" };
   const accent = itemId ? (catColors[ITEMS[itemId].c] || (dark ? "#e08a5a" : "#b5542d"))
                         : (dark ? "#e08a5a" : "#b5542d");
-  const handFont = "'Ma Shan Zheng','ZCOOL KuaiLe','Noto Sans SC','Noto Sans TC','Noto Sans JP','Noto Sans KR',sans-serif";
+  const handFont = "'Caveat','Ma Shan Zheng','ZCOOL KuaiLe','Noto Sans SC','Noto Sans TC','Noto Sans JP','Noto Sans KR',sans-serif";
   const bodyFont = "'ZCOOL KuaiLe','Noto Sans SC','Noto Sans TC','Noto Sans JP','Noto Sans KR',sans-serif";
 
   /* 纸面底 + 水彩晕染 */
@@ -8674,14 +8690,14 @@ function drawShareCard(itemId){
   washi(96,H-40,190,38,.5,"rgba(111,195,207,.48)","rgba(111,195,207,.30)");
 
   ctx.textAlign = "center";
-  /* 眉题 + 标题（马善政体 + 赭红错印影 + 波浪下划线） */
+  /* 眉题 + 标题（Caveat/马善政手写体 + 赭红错印影 + 波浪下划线） */
   ctx.fillStyle = dark ? "#e8a87c" : "#b5542d";
   ctx.font = "32px " + bodyFont;
   try{ ctx.letterSpacing = "5px"; }catch(e){}
   ctx.fillText("KITTY'S ELEMENT LAB · v8.4.22", W/2, 122);
   try{ ctx.letterSpacing = "0px"; }catch(e){}
   const shareTitle = t("h1a") + " · " + t("titleThin");
-  let titleSize = 80;
+  let titleSize = 92;
   ctx.font = titleSize + "px " + handFont;
   while (ctx.measureText(shareTitle).width > W - 180 && titleSize > 36){
     titleSize -= 4;
@@ -8754,7 +8770,7 @@ function drawShareCard(itemId){
 
   /* 名称 + 冷知识 */
   const mainName = itemId ? itemName(itemId) : rankName(rankIndex(unlocked.size));
-  let nameSize = 96;
+  let nameSize = 104;
   ctx.font = nameSize + "px " + handFont;
   while (ctx.measureText(mainName).width > W - 190 && nameSize > 40){
     nameSize -= 4;
